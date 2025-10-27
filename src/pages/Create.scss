@@ -1,0 +1,112 @@
+// Define color variables
+$dark-bg: #1e1e1e; // Main background color (deep dark gray)
+$form-bg: #2d2d2d; // Form/card background (slightly lighter dark gray)
+$text-color: #ffffff; // Main text color (white)
+$accent-color: #9acd32; // Yellowgreen accent color
+$error-color: #ff6b6b; // Light red for errors
+
+.create-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background-color: $dark-bg;
+  color: $text-color;
+  font-family: sans-serif;
+}
+
+.create-form {
+  width: 100%;
+  max-width: 500px;
+  padding: 40px;
+  background-color: $form-bg;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); // Darker shadow for depth
+
+  h1 {
+    text-align: center;
+    color: $accent-color;
+    margin-bottom: 30px;
+    font-size: 2em;
+    border-bottom: 2px solid $accent-color;
+    padding-bottom: 10px;
+  }
+}
+
+.form-group {
+  margin-bottom: 20px;
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: $text-color;
+  }
+
+  input[type="text"],
+  input[type="file"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #444; // Dark border
+    border-radius: 8px;
+    background-color: #333; // Darker input background
+    color: $text-color;
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    box-sizing: border-box;
+
+    &:focus {
+      border-color: $accent-color;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba($accent-color, 0.5);
+    }
+    
+    // Placeholder styling for dark theme
+    &::placeholder {
+      color: #aaa; // Lighter gray for visibility
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  // Style for file input to make it blend better
+  input[type="file"] {
+    cursor: pointer;
+    // You might need more complex styling for the file input button depending on the browser
+  }
+}
+
+.error-message {
+  color: $error-color;
+  font-size: 0.9em;
+  display: block;
+  margin-top: 5px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 15px;
+  background-color: $accent-color;
+  color: $dark-bg; // Dark text on accent color
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s;
+  margin-top: 20px;
+
+  &:hover {
+    background-color: darken($accent-color, 10%); // Slightly darker yellowgreen on hover
+  }
+
+  &:active {
+    transform: scale(0.99);
+  }
+}

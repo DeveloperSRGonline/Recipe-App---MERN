@@ -1,0 +1,259 @@
+// Uses variables from your index.scss
+
+.home-page {
+  width: 100%;
+  // min-height: calc(100vh - var(--navbar-height));
+  min-height: 100dvh;
+  padding: 20px;
+  background-color: var(--dark-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  // background-color: red;
+  justify-content: space-between;
+}
+
+// --- Staggered Load-in Animation ---
+@keyframes fadeInSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(200px, auto);
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.bento-item {
+  background-color: var(--form-bg);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  color: var(--text-color);
+  overflow: hidden; // Important for shine effect
+  
+  // Base microinteraction
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  // Staggered load-in
+  opacity: 0; // Start hidden
+  animation: fadeInSlideUp 0.5s ease-out forwards;
+  animation-delay: calc(var(--i) * 100ms); // --i comes from the style prop
+  
+  // --- Shine Effect Microinteraction ---
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      100deg,
+      transparent,
+      rgba(255, 255, 255, 0.08),
+      transparent
+    );
+    transform: translateX(-100%) skew(-20deg);
+    transition: transform 0.7s ease;
+  }
+  
+  &:hover {
+    transform: scale(1.02) translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    
+    // Trigger shine
+    &::after {
+      transform: translateX(100%) skew(-20deg);
+    }
+  }
+
+  // --- Text & Icon Content ---
+  .bento-text {
+    z-index: 2; // Keep text above shine
+  }
+
+  .plus-icon{
+    font-size: 50px;
+  }
+  
+  h2 {
+    font-size: 2.2em;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    .accent-text {
+      color: var(--accent-color);
+    }
+  }
+
+  h3 {
+    font-size: 1.5em;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  
+  h4 {
+    font-size: 1.2em;
+    font-weight: 600;
+  }
+
+  p {
+    color: var(--muted-text);
+    font-size: 1em;
+  }
+
+  span {
+    font-size: 0.9em;
+    font-weight: 500;
+    color: var(--accent-color);
+    text-transform: uppercase;
+  }
+
+  .bento-icon {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 24px;
+    height: 24px;
+    opacity: 0.7;
+    z-index: 2;
+    // Icon microinteraction
+    transition: transform 0.3s ease-out;
+  }
+}
+
+// --- Grid Spans ---
+.welcome-box {
+  grid-column: span 2;
+  grid-row: span 2;
+  &:hover .bento-icon {
+    transform: translateX(5px); // Arrow moves
+  }
+}
+
+.featured-recipe {
+  grid-column: span 2;
+  grid-row: span 2;
+  background-size: cover;
+  background-position: center;
+  justify-content: flex-end;
+  &:hover .bento-icon {
+    transform: translateX(5px); // Arrow moves
+  }
+}
+
+.create-box {
+  grid-column: span 2;
+  background-color: var(--accent-color);
+  color: var(--dark-bg);
+  
+  p, .bento-icon {
+    color: var(--dark-bg);
+    opacity: 0.8;
+  }
+
+  // Override shine with a darken effect
+  &::after {
+    display: none; // No shine
+  }
+  
+  &:hover {
+    background-color: var(--accent-color-dark); // Use darken variable
+    .bento-icon {
+      transform: rotate(90deg); // Plus icon rotates
+    }
+  }
+}
+
+.all-recipes-box {
+  grid-column: span 1;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  .bento-icon {
+    position: static;
+    width: 40px;
+    height: 40px;
+    margin-top: 15px;
+    opacity: 0.5;
+  }
+  &:hover .bento-icon {
+    transform: rotate(-15deg); // Search icon tilts
+  }
+}
+
+.categories-box {
+  grid-column: span 1;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  p {
+    font-size: 0.9em;
+    margin-top: 5px;
+  }
+  // No icon to animate
+}
+
+
+// --- Responsive Styles for Mobile ---
+@media (max-width: 768px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: minmax(180px, auto);
+  }
+  .welcome-box {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  .featured-recipe {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .create-box {
+    grid-column: span 2;
+  }
+  .all-recipes-box {
+    grid-column: span 1;
+  }
+  .categories-box {
+    grid-column: span 1;
+  }
+  .bento-item {
+    padding: 20px;
+    h2 { font-size: 1.8em; }
+    h3 { font-size: 1.3em; }
+  }
+}
+
+@media (max-width: 480px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .welcome-box,
+  .featured-recipe,
+  .create-box,
+  .all-recipes-box,
+  .categories-box {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+  .featured-recipe {
+    height: 250px;
+  }
+}

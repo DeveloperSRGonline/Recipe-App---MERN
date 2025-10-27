@@ -1,0 +1,214 @@
+// --- VARIABLES (from your theme) ---
+:root {
+  --dark-bg: #111;
+  --form-bg: #2d2d2d;
+  --text-color: #ffffff;
+  --accent-color: #9acd32;
+  --muted-text: #ccc;
+  --border-color-hover: rgba(154, 205, 50, 0.5);
+  --error-color: #ff6b6b;
+}
+
+// --- CARD STYLES ---
+.recipe-card {
+  background-color: var(--form-bg);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative; // Needed for positioning buttons
+
+  // Shine Effect
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      100deg,
+      transparent,
+      rgba(255, 255, 255, 0.08),
+      transparent
+    );
+    transform: translateX(-100%) skew(-20deg);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    border: 1px solid var(--border-color-hover);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+    cursor: pointer;
+
+    &::after {
+      transform: translateX(100%) skew(-20deg);
+    }
+  }
+}
+
+.card-image {
+  position: relative; // Anchor for the like button
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.card-content {
+  position: relative; // Anchor for the options button
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  z-index: 1;
+}
+
+.category-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 5px 12px;
+  background-color: var(--accent-color);
+  color: var(--dark-bg);
+  border-radius: 20px;
+  font-size: 0.8em;
+  font-weight: bold;
+  text-transform: capitalize;
+  margin-bottom: 15px;
+  z-index: 1;
+}
+
+.card-title {
+  font-size: 1.5em;
+  color: var(--text-color);
+  margin-bottom: 10px;
+  font-weight: 600;
+  z-index: 1;
+}
+
+.card-description {
+  font-size: 1em;
+  color: var(--muted-text);
+  line-height: 1.5;
+  flex-grow: 1;
+  z-index: 1;
+}
+
+// --- NEW BUTTON STYLES ---
+
+// Base styles for both icon buttons
+.like-button,
+.more-options-button {
+  position: absolute;
+  z-index: 10;
+  background: rgba(45, 45, 45, 0.6);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  padding: 0;
+  backdrop-filter: blur(4px);
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    background: rgba(17, 17, 17, 0.8);
+    transform: scale(1.1);
+  }
+}
+
+// Like Button (Top Right)
+.like-button {
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+
+  svg {
+    fill: #ffffff; // Default white
+    transition: fill 0.3s ease, transform 0.2s ease;
+  }
+
+  // "Liked" state (RED)
+  &.liked {
+    svg {
+      fill: #e74c3c; // Red color
+      transform: scale(1.1);
+    }
+  }
+}
+
+// More Options Button (Bottom Right)
+.more-options-button {
+  bottom: 25px; // Aligns with the card's padding
+  right: 20px;
+  width: 32px;
+  height: 32px;
+
+  svg {
+    fill: var(--text-color); // White color
+    transition: fill 0.3s ease;
+  }
+
+  &:hover {
+    svg {
+      fill: var(--accent-color); // Green on hover
+    }
+  }
+
+  // Active state for when the menu is open
+  &.active {
+    background: rgba(17, 17, 17, 0.8);
+    svg {
+      fill: var(--accent-color); // Green when active
+    }
+  }
+}
+
+// Options Menu (Pop-up)
+.options-menu {
+  position: absolute;
+  bottom: 60px; // Position it above the 3-dot button
+  right: 20px;
+  background-color: var(--dark-bg);
+  border: 1px solid var(--form-bg);
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+  z-index: 20;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  button {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    padding: 10px 20px;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    font-size: 0.9em;
+    min-width: 100px; // Give it a minimum width
+
+    &:hover {
+      background-color: var(--form-bg);
+      color: var(--accent-color);
+    }
+  }
+}

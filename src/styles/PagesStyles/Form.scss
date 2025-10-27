@@ -1,0 +1,142 @@
+$primary-bg: #d6bfbd;
+$text-color: #333;
+$accent-color: #ff4d4d;
+$dark-color: #000;
+$light-color: #fff;
+
+.form-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1rem;
+    background-color: $primary-bg;
+    width: 100%;
+}
+
+.auth-form {
+    background-color: $light-color;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba($dark-color, 0.1);
+    padding: 2rem 1.5rem;
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-title {
+    font-family: 'extrabold', serif;
+    font-size: 2rem;
+    color: $dark-color;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    label {
+        font-family: 'bold', serif;
+        font-size: 1.1rem;
+        color: $text-color;
+    }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="text"] {
+        padding: 0.8rem 1rem;
+        border: 1px solid lighten($text-color, 60%);
+        border-radius: 8px;
+        font-family: 'regular', sans-serif;
+        font-size: 1rem;
+        color: $dark-color;
+        background-color: $light-color;
+        transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+
+        &:focus {
+            outline: none;
+            border-color: $accent-color;
+            box-shadow: 0 0 0 3px rgba($accent-color, 0.2);
+        }
+
+        &::placeholder {
+            color: lighten($text-color, 40%);
+        }
+    }
+}
+
+.form-submit-button {
+    border: none;
+    padding: 0.9rem 1.5rem;
+    background-color: $dark-color;
+    color: $light-color;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'bold', sans-serif;
+    font-size: 1.1rem;
+    transition: all 0.2s ease-in-out;
+    width: 100%;
+
+    &:hover {
+        opacity: 0.95;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba($dark-color, 0.2);
+    }
+    &:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 5px rgba($dark-color, 0.1);
+    }
+}
+
+.form-footer-text {
+    font-family: 'regular', sans-serif;
+    font-size: 0.95rem;
+    color: $text-color;
+    text-align: center;
+
+    .form-link {
+        color: $accent-color;
+        font-family: 'bold', serif;
+        text-decoration: underline;
+        transition: color 0.2s ease-in-out;
+
+        &:hover {
+            color: darken($accent-color, 10%);
+        }
+    }
+}
+
+@media (min-width: 768px) {
+    .auth-form {
+        padding: 3rem 2.5rem;
+        max-width: 580px;
+        gap: 2rem;
+    }
+
+    .form-title {
+        font-size: 2.5rem;
+    }
+
+    .form-group {
+        label {
+            font-size: 1.2rem;
+        }
+        input {
+            padding: 1rem 1.2rem;
+            font-size: 1.1rem;
+        }
+    }
+
+    .form-submit-button {
+        padding: 1rem 2rem;
+        font-size: 1.2rem;
+    }
+
+    .form-footer-text {
+        font-size: 1.05rem;
+    }
+}

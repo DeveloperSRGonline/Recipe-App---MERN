@@ -1,0 +1,58 @@
+// Uses variables from your index.scss
+
+.footer-container {
+  background-color: var(--form-bg);
+  color: var(--muted-text);
+  padding: 40px 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 20px;
+
+  a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+
+    &:hover {
+      color: var(--accent-color);
+    }
+  }
+}
+
+.footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 20px;
+
+  a {
+    color: var(--text-color);
+    transition: color 0.3s;
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    &:hover {
+      color: var(--accent-color);
+    }
+  }
+}
+
+.footer-copyright {
+  font-size: 0.9em;
+}

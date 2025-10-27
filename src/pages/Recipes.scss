@@ -1,0 +1,139 @@
+// Define color variables (copied from Create.scss for consistency)
+$dark-bg: #111;
+$form-bg: #2d2d2d;
+$text-color: #ffffff;
+$accent-color: #9acd32;
+$error-color: #ff6b6b; // Not used here, but good to have
+$muted-text: #ccc;
+
+.recipes-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 40px 20px; // More padding at the top
+  background-color: $dark-bg;
+  color: $text-color;
+  font-family: sans-serif;
+
+  h1 {
+    text-align: center;
+    color: $accent-color;
+    margin-bottom: 40px;
+    font-size: 2.2em;
+    border-bottom: 2px solid $accent-color;
+    padding-bottom: 10px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.recipe-list {
+  display: grid;
+  // Responsive grid:
+  // - auto-fit: fill the row with as many columns as possible
+  // - minmax(300px, 1fr): each column is at least 300px,
+  //   and can grow equally (1fr) to fill space
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 30px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto; // Center the grid container
+}
+
+.recipe-card {
+  background-color: $form-bg;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  overflow: hidden; // To contain the image's rounded corners
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+  }
+}
+
+.card-image {
+  width: 100%;
+  height: 200px; // Fixed height for all card images
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; // Ensures image covers the area without distortion
+    display: block;
+  }
+}
+
+.card-content {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; // Allows content to fill space if cards are in a row
+}
+
+.category-badge {
+  display: inline-block;
+  align-self: flex-start; // Align to the start of the content box
+  padding: 5px 12px;
+  background-color: $accent-color;
+  color: $dark-bg;
+  border-radius: 20px;
+  font-size: 0.8em;
+  font-weight: bold;
+  text-transform: capitalize; // Makes "main" -> "Main"
+  margin-bottom: 15px;
+}
+
+.card-title {
+  font-size: 1.5em;
+  color: $text-color;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.card-description {
+  font-size: 1em;
+  color: $muted-text;
+  line-height: 1.5;
+  flex-grow: 1; // Pushes content below it to the bottom (if any)
+}
+
+// Styles for the "No Recipes" message
+.no-recipes {
+  text-align: center;
+  margin-top: 50px;
+  color: $muted-text;
+
+  p {
+    font-size: 1.2em;
+    margin-bottom: 25px;
+  }
+}
+
+// Re-using the submit button style for the link
+.create-link-btn {
+  display: inline-block;
+  padding: 15px 30px;
+  background-color: $accent-color;
+  color: $dark-bg;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s;
+  text-decoration: none;
+
+  &:hover {
+    background-color: darken($accent-color, 10%);
+  }
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
